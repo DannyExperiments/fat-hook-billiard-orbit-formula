@@ -1,0 +1,2 @@
+'recurrence_determines_rows' depends on axioms: [propext, Quot.sound]
+'parity_equation_iff_recurrence' depends on axioms: [propext, Quot.sound]

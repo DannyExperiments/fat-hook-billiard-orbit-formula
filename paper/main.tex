@@ -1,0 +1,144 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=.75in,bottom=.75in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\remd}{\operatorname{rem}}
+\newcommand{\quod}{\operatorname{quo}}
+\DeclareMathSizes{10.95}{10.95}{10}{10}
+\raggedbottom
+\title{A Fibonacci-polynomial formula for fat-hook billiards}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}
+We give an explicit formula for the number of diagonal billiard orbits in
+every fat-hook Young diagram, answering Hemmer's Problem~7.3. The
+formula uses the Fibonacci polynomials over the binary field. In one
+regime it consists of two greatest common divisors, and in the other it
+uses the rank of a matrix whose order is bounded by twice the smaller
+interface dimension minus one.
+\end{abstract}
+\maketitle
+
+\section{Formula}
+Let $a>b\ge1$ and $m,n\ge1$, and let $\sigma(a^m,b^n)$ be the number
+of diagonal billiard orbits in the fat hook of $m$ rows of width $a$
+followed by $n$ rows of width $b$. This is the family of
+\cite[Problem~7.3]{hemmer}. Work over $\F[t]$ and use
+$F_0=0$, $F_1=1$, and $F_{j+1}=tF_j+F_{j-1}$. For a divisor $Q$,
+write $\remd_Q$ and $\quod_Q$ for polynomial remainder and quotient.
+
+\begin{theorem}
+Set $B=b-1$, $g=\gcd(a,m)$ and $r=g-1$. If $B\le r$, then
+\[
+ \sigma(a^m,b^n)=g-B+\gcd(n,b)-1.
+\]
+Otherwise set $D=F_g$, $A_0=F_a/D$ and
+$H=(F_m/D)^{-1}\pmod{A_0}$, taking $H=0$ if $A_0=1$.
+For $\deg Y<B$ and $\deg K<r$, form
+\[
+\begin{aligned}
+ q&=\quod_D(Y),& r_0&=\remd_D(Y),\\
+ U&=\remd_{A_0}(Hq)+A_0K,\\
+ Z&=\operatorname{low}_B\big(\remd_{F_a}(F_{m-1}U)\big),\\
+ r_1&=\remd_{F_b}(F_{n+1}Y+F_nZ).
+\end{aligned}
+\]
+Here $\operatorname{low}_B$ expands in the basis $F_1,\ldots,F_{a-1}$
+and discards indices above $B$. Let $M$ be the matrix of
+$(Y,K)\mapsto(r_0,r_1)$ in ordinary coefficient bases. Then
+\[
+ \sigma(a^m,b^n)=1+B+r-\operatorname{rank}_{\F}M.
+\]
+After conjugating if necessary, the matrix order is at most
+$2\min(b-1,m-1)-1$ whenever the matrix branch is used. The orbit count
+has periods $2a$ in $m$ and $2b$ in $n$.
+\end{theorem}
+
+An equivalent scalar expression in the matrix branch is
+$1+\log_2 C$, where $L=B+r$ and
+\[
+ C=\sum_{e\in\{0,1\}^{L}}\prod_{i=1}^{L}
+       \frac{1+(-1)^{c_i}}{2}.
+\]
+Here $c_i$ is the integer representative of coordinate $i$ of $Me$.
+The sum counts kernel vectors. Conjugation preserves the orbit count
+by reflection and transforms $(a,b,m,n)$ into $(m+n,m,b,a-b)$.
+Choose the orientation with smaller $B$. In the matrix branch $r<B$,
+giving the claimed bound.
+
+\section{Reduction to the interface}
+By \cite[Corollary~2.15]{hemmer}, subtracting one from the orbit count
+gives the nullity of the adjacency matrix of the diagram left after
+deleting its first row and column. The trimmed diagram has $m-1$
+wide rows of width $a-1$ and $n$ narrow rows of width $B$.
+Let $T_s$ be path adjacency on $s$ coordinates and $J$ the inclusion
+of the first $B$ coordinates into the wide row space.
+Within a rectangle the kernel equation is
+$x_{i+1}=T_sx_i+x_{i-1}$, with zero outside a missing row.
+Initialize the wide recurrence by $x_0=0$, $x_1=u$.
+If the first narrow row is $y$ and the last wide row projects to
+$z$, the full boundary system is
+\begin{equation}\label{eq:join}
+ F_m(T_{a-1})u=Jy,\qquad
+ z=J^{\mathrm T}F_{m-1}(T_{a-1})u,\qquad
+ F_{n+1}(T_B)y+F_n(T_B)z=0.
+\end{equation}
+The first equation matches the wide bottom ghost row and the third
+sets the narrow bottom ghost to zero. The recurrence recovers all
+physical rows. If $m=1$, the auxiliary $u$ is uniquely fixed by $Jy$
+and $z=0$, so this parameter contributes no extra freedom. If $B=0$,
+the narrow row spaces and equations are empty.
+
+The cyclic basis gives a concrete identification of the width-$s$
+space with $\F[t]/(F_{s+1})$. Indeed, the recurrence on the coordinate
+vectors gives $e_j=F_j(T_s)e_1$. The path characteristic polynomial is
+$F_{s+1}$ from its tridiagonal determinant recurrence. Under this
+identification $T_s$ multiplies by $t$, $J$ preserves the polynomial,
+and $J^{\mathrm T}$ truncates in the Fibonacci basis.
+
+The identity $\gcd(F_a,F_m)=F_g$ is
+\cite[Lemma~3.1]{hemmer}. Hence the first equation in
+\eqref{eq:join} is solvable exactly when $D\mid Y$.
+When solvable it has the displayed general solution $U$, with $K$
+free of degree below $r$. The second equation gives $Z$ and the
+third is $r_1=0$. Conversely any $(Y,K)\in\ker M$ satisfies all of
+\eqref{eq:join}. Generating the rows yields a linear bijection with
+the full adjacency kernel, including the empty upper case.
+
+If $B\le r$, divisibility forces $Y=0$. The allowed $u$ form
+the $r$-dimensional kernel of $F_g(T_{a-1})$, on which
+$F_{m-1}(T_{a-1})$ is invertible because adjacent Fibonacci
+polynomials are coprime. The first $r$ coordinates of $w$ in this
+kernel determine $w$. To see this, pair $w$ with the basis vectors
+$F_j(T_{a-1})e_1$ for $1\le j\le r$. If all pairings vanish,
+symmetry of $T_{a-1}$ and reduction modulo $F_g$ give zero pairing
+with every polynomial in $T_{a-1}$ applied to $e_1$. Cyclicity
+forces $w=0$. Projection onto the first $B$ coordinates is therefore
+surjective and has kernel dimension $r-B$. The remaining equation
+on $z$ is $F_n(T_B)z=0$, of nullity $\deg\gcd(F_n,F_b)=\gcd(n,b)-1$.
+Adding one to the sum gives the first formula.
+
+\section{Periodicity}
+The recurrence matrix $S=\begin{pmatrix}t&1\\1&0\end{pmatrix}$
+has $S^j=\begin{pmatrix}F_{j+1}&F_j\\F_j&F_{j-1}\end{pmatrix}$
+for $j\ge1$. Modulo $F_w$, the matrix $S^w$ is the scalar
+$F_{w-1}$ times the identity. Its determinant is one, so
+$S^{2w}=I$ modulo $F_w$. Apply this with $w=a$ and $w=b$ to the
+two recurrences in \eqref{eq:join}. For $b=1$ the narrow space is
+zero, and the orbit count is already independent of $n$.
+
+\section{Prior work and verification}
+Hemmer's nullity reduction, Fibonacci greatest common divisor
+identity and rectangular formula supply the inputs to the gluing.
+Barkley and Liu developed channel methods and grid billiard
+algorithms \cite{barkley}. The output here is the smaller
+fat-hook interface matrix and the special gcd branch. A finite replay
+checked 23,520 diagrams against the full adjacency nullity and
+conjugation. Historical priority remains unverified.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

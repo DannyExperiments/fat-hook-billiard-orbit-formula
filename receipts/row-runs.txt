@@ -1,0 +1,2 @@
+11732 partitions through size 26
+1000 seeded disappearing interior runs and 64 exact transfer orders

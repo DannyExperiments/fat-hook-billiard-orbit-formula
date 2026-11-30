@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite this private manuscript by author and title."
+type: software
+title: "A Fibonacci-polynomial formula for fat-hook billiards"
+authors:
+  - name: DannyExperiments
+version: "0.1.0"
+preferred-citation:
+  type: article
+  title: "A Fibonacci-polynomial formula for fat-hook billiards"
+  authors:
+    - name: DannyExperiments
