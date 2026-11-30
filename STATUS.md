@@ -1,3 +1,3 @@
-# Status
+# Review status
 
-Private draft with analytic proof, local replay and partial Lean formalization. Historical priority remains open.
+The manuscript received internal mathematical and literature review. The frozen source includes the proof, finite checks and scoped Lean verification. External peer review and historical priority remain open. [Version DOI](https://doi.org/10.5281/zenodo.24666139).

@@ -1,12 +1,17 @@
+---
 cff-version: 1.2.0
-message: "Cite this private manuscript by author and title."
+message: Cite this version of the manuscript and proof archive.
 type: software
-title: "A Fibonacci-polynomial formula for fat-hook billiards"
+title: A Fibonacci-polynomial formula for fat-hook billiards
 authors:
-  - name: DannyExperiments
-version: "0.1.0"
+- name: DannyExperiments
+version: 1.0.0
 preferred-citation:
   type: article
-  title: "A Fibonacci-polynomial formula for fat-hook billiards"
+  title: A Fibonacci-polynomial formula for fat-hook billiards
   authors:
-    - name: DannyExperiments
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24666139
+  year: 2026
+doi: 10.5281/zenodo.24666139
+repository-code: https://github.com/DannyExperiments/fat-hook-billiard-orbit-formula
